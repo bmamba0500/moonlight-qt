@@ -49,6 +49,12 @@
 #define SER_REVERSESCROLL "reversescroll"
 #define SER_SWAPFACEBUTTONS "swapfacebuttons"
 #define SER_CAPTURESYSKEYS "capturesyskeys"
+#define SER_MOD_MAP_LCTRL "keymap/leftctrl"
+#define SER_MOD_MAP_RCTRL "keymap/rightctrl"
+#define SER_MOD_MAP_LALT "keymap/leftalt"
+#define SER_MOD_MAP_RALT "keymap/rightalt"
+#define SER_MOD_MAP_LGUI "keymap/leftgui"
+#define SER_MOD_MAP_RGUI "keymap/rightgui"
 #define SER_KEEPAWAKE "keepawake"
 #define SER_LANGUAGE "language"
 #define SER_RENDERER "renderer"
@@ -154,6 +160,18 @@ void StreamingPreferences::reload()
     enableHdr = settings.value(SER_HDR, false).toBool();
     captureSysKeysMode = static_cast<CaptureSysKeysMode>(settings.value(SER_CAPTURESYSKEYS,
                                                          static_cast<int>(CaptureSysKeysMode::CSK_OFF)).toInt());
+    leftCtrlMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_LCTRL,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
+    rightCtrlMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_RCTRL,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
+    leftAltMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_LALT,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
+    rightAltMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_RALT,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
+    leftGuiMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_LGUI,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
+    rightGuiMapping = static_cast<ModifierKeyTarget>(settings.value(SER_MOD_MAP_RGUI,
+                                                         static_cast<int>(ModifierKeyTarget::MKT_DEFAULT)).toInt());
     audioConfig = static_cast<AudioConfig>(settings.value(SER_AUDIOCFG,
                                                   static_cast<int>(AudioConfig::AC_STEREO)).toInt());
     videoCodecConfig = static_cast<VideoCodecConfig>(settings.value(SER_VIDEOCFG,
@@ -361,6 +379,12 @@ void StreamingPreferences::save()
     settings.setValue(SER_REVERSESCROLL, reverseScrollDirection);
     settings.setValue(SER_SWAPFACEBUTTONS, swapFaceButtons);
     settings.setValue(SER_CAPTURESYSKEYS, captureSysKeysMode);
+    settings.setValue(SER_MOD_MAP_LCTRL, static_cast<int>(leftCtrlMapping));
+    settings.setValue(SER_MOD_MAP_RCTRL, static_cast<int>(rightCtrlMapping));
+    settings.setValue(SER_MOD_MAP_LALT, static_cast<int>(leftAltMapping));
+    settings.setValue(SER_MOD_MAP_RALT, static_cast<int>(rightAltMapping));
+    settings.setValue(SER_MOD_MAP_LGUI, static_cast<int>(leftGuiMapping));
+    settings.setValue(SER_MOD_MAP_RGUI, static_cast<int>(rightGuiMapping));
     settings.setValue(SER_KEEPAWAKE, keepAwake);
 }
 

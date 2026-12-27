@@ -1,6 +1,7 @@
 #pragma once
 
 #include "settings/streamingpreferences.h"
+#include "streaming/input/modifiermapper.h"
 #include "backend/computermanager.h"
 
 #include "SDL_compat.h"
@@ -237,6 +238,7 @@ private:
     QString m_OldIgnoreDevicesExcept;
     QStringList m_IgnoreDeviceGuids;
     StreamingPreferences::CaptureSysKeysMode m_CaptureSystemKeysMode;
+    ModifierMapper m_ModifierMapper;
     int m_MouseCursorCapturedVisibilityState;
 
     struct {

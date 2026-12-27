@@ -118,6 +118,16 @@ public:
     };
     Q_ENUM(CaptureSysKeysMode);
 
+    enum ModifierKeyTarget
+    {
+        MKT_DEFAULT = 0,
+        MKT_CTRL = 1,
+        MKT_ALT = 2,
+        MKT_META = 3,
+        MKT_DISABLED = 4,
+    };
+    Q_ENUM(ModifierKeyTarget);
+
     Q_PROPERTY(int width MEMBER width NOTIFY displayModeChanged)
     Q_PROPERTY(int height MEMBER height NOTIFY displayModeChanged)
     Q_PROPERTY(int fps MEMBER fps NOTIFY displayModeChanged)
@@ -155,6 +165,12 @@ public:
     Q_PROPERTY(bool swapFaceButtons MEMBER swapFaceButtons NOTIFY swapFaceButtonsChanged)
     Q_PROPERTY(bool keepAwake MEMBER keepAwake NOTIFY keepAwakeChanged)
     Q_PROPERTY(CaptureSysKeysMode captureSysKeysMode MEMBER captureSysKeysMode NOTIFY captureSysKeysModeChanged)
+    Q_PROPERTY(ModifierKeyTarget leftCtrlMapping MEMBER leftCtrlMapping NOTIFY modifierMappingChanged)
+    Q_PROPERTY(ModifierKeyTarget rightCtrlMapping MEMBER rightCtrlMapping NOTIFY modifierMappingChanged)
+    Q_PROPERTY(ModifierKeyTarget leftAltMapping MEMBER leftAltMapping NOTIFY modifierMappingChanged)
+    Q_PROPERTY(ModifierKeyTarget rightAltMapping MEMBER rightAltMapping NOTIFY modifierMappingChanged)
+    Q_PROPERTY(ModifierKeyTarget leftGuiMapping MEMBER leftGuiMapping NOTIFY modifierMappingChanged)
+    Q_PROPERTY(ModifierKeyTarget rightGuiMapping MEMBER rightGuiMapping NOTIFY modifierMappingChanged)
     Q_PROPERTY(Language language MEMBER language NOTIFY languageChanged);
 
     Q_INVOKABLE bool retranslate();
@@ -198,6 +214,12 @@ public:
     UIDisplayMode uiDisplayMode;
     Language language;
     CaptureSysKeysMode captureSysKeysMode;
+    ModifierKeyTarget leftCtrlMapping;
+    ModifierKeyTarget rightCtrlMapping;
+    ModifierKeyTarget leftAltMapping;
+    ModifierKeyTarget rightAltMapping;
+    ModifierKeyTarget leftGuiMapping;
+    ModifierKeyTarget rightGuiMapping;
     RendererSelection rendererSelection;
 
 signals:
@@ -234,6 +256,7 @@ signals:
     void reverseScrollDirectionChanged();
     void swapFaceButtonsChanged();
     void captureSysKeysModeChanged();
+    void modifierMappingChanged();
     void keepAwakeChanged();
     void languageChanged();
     void rendererSelectionChanged();

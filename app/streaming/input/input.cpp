@@ -21,6 +21,14 @@ SdlInputHandler::SdlInputHandler(StreamingPreferences& prefs, int streamWidth, i
       m_FakeMouseCaptureActive(false),
       m_KeyboardCaptureActive(false),
       m_CaptureSystemKeysMode(prefs.captureSysKeysMode),
+      m_ModifierMapper(ModifierMapper::Config{
+          static_cast<int>(prefs.leftCtrlMapping),
+          static_cast<int>(prefs.rightCtrlMapping),
+          static_cast<int>(prefs.leftAltMapping),
+          static_cast<int>(prefs.rightAltMapping),
+          static_cast<int>(prefs.leftGuiMapping),
+          static_cast<int>(prefs.rightGuiMapping)
+      }),
       m_MouseCursorCapturedVisibilityState(SDL_DISABLE),
       m_LongPressTimer(0),
       m_StreamWidth(streamWidth),

@@ -1,0 +1,52 @@
+name: Build macOS Moonlight Keymap DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+      - "keymap*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    runs-on: macos-26
+    env:
+      CI_VERSION: keymap-${{ github.run_number }}
+      QT_VERSION: 6.11.3
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          submodules: 'recursive'
+          fetch-depth: 1
+
+      - name: Install create-dmg
+        run: |
+          brew install node
+          npm install --global create-dmg
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          cache: true
+          set-env: true
+          add-tools-to-path: true
+          version: ${{ env.QT_VERSION }}
+          aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@073e34d7c2ab4ae6961ed7cca690b3abd5ba5a7e'
+
+      - name: Build macOS DMG
+        shell: bash
+        run: bash scripts/generate-dmg.sh Release
+
+      - name: Upload Moonlight Keymap DMG
+        uses: actions/upload-artifact@v7
+        with:
+          name: Moonlight-Keymap-macOS-${{ env.CI_VERSION }}
+          path: build/installer-Release/*.dmg
+          compression-level: 0
+          if-no-files-found: error

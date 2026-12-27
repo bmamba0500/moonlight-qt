@@ -1420,6 +1420,136 @@ Flickable {
                     }
                 }
 
+                // Mac -> Windows modifier key mapping settings
+                Column {
+                    width: parent.width
+                    spacing: 6
+
+                    Label {
+                        text: qsTr("Keyboard Modifier Mapping (Cmd / Opt / Ctrl)")
+                        font.pointSize: 12
+                    }
+
+                    Row {
+                        spacing: 8
+                        Label {
+                            text: qsTr("Preset:")
+                            font.pointSize: 11
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                        AutoResizingComboBox {
+                            id: modifierPresetCombo
+                            textRole: "text"
+                            model: ListModel {
+                                ListElement { text: qsTr("Custom / Current") }
+                                ListElement { text: qsTr("Default (No remapping)") }
+                                ListElement { text: qsTr("macOS -> Win (Cmd->Ctrl, Ctrl->Win)") }
+                                ListElement { text: qsTr("Swap Cmd <-> Opt") }
+                            }
+                            onActivated: {
+                                if (currentIndex === 1) {
+                                    StreamingPreferences.leftCtrlMapping = StreamingPreferences.MKT_DEFAULT
+                                    StreamingPreferences.rightCtrlMapping = StreamingPreferences.MKT_DEFAULT
+                                    StreamingPreferences.leftAltMapping = StreamingPreferences.MKT_DEFAULT
+                                    StreamingPreferences.rightAltMapping = StreamingPreferences.MKT_DEFAULT
+                                    StreamingPreferences.leftGuiMapping = StreamingPreferences.MKT_DEFAULT
+                                    StreamingPreferences.rightGuiMapping = StreamingPreferences.MKT_DEFAULT
+                                } else if (currentIndex === 2) {
+                                    StreamingPreferences.leftGuiMapping = StreamingPreferences.MKT_CTRL
+                                    StreamingPreferences.rightGuiMapping = StreamingPreferences.MKT_CTRL
+                                    StreamingPreferences.leftCtrlMapping = StreamingPreferences.MKT_META
+                                    StreamingPreferences.rightCtrlMapping = StreamingPreferences.MKT_META
+                                    StreamingPreferences.leftAltMapping = StreamingPreferences.MKT_ALT
+                                    StreamingPreferences.rightAltMapping = StreamingPreferences.MKT_ALT
+                                } else if (currentIndex === 3) {
+                                    StreamingPreferences.leftGuiMapping = StreamingPreferences.MKT_ALT
+                                    StreamingPreferences.rightGuiMapping = StreamingPreferences.MKT_ALT
+                                    StreamingPreferences.leftAltMapping = StreamingPreferences.MKT_META
+                                    StreamingPreferences.rightAltMapping = StreamingPreferences.MKT_META
+                                    StreamingPreferences.leftCtrlMapping = StreamingPreferences.MKT_CTRL
+                                    StreamingPreferences.rightCtrlMapping = StreamingPreferences.MKT_CTRL
+                                }
+                            }
+                        }
+                    }
+
+                    ListModel {
+                        id: modifierTargetModel
+                        ListElement { text: qsTr("Default"); val: StreamingPreferences.MKT_DEFAULT }
+                        ListElement { text: qsTr("Ctrl"); val: StreamingPreferences.MKT_CTRL }
+                        ListElement { text: qsTr("Alt / Opt"); val: StreamingPreferences.MKT_ALT }
+                        ListElement { text: qsTr("Win / Cmd"); val: StreamingPreferences.MKT_META }
+                        ListElement { text: qsTr("Disabled"); val: StreamingPreferences.MKT_DISABLED }
+                    }
+
+                    Grid {
+                        columns: 2
+                        columnSpacing: 16
+                        rowSpacing: 6
+
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Left Cmd / Win:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.leftGuiMapping
+                                onActivated: StreamingPreferences.leftGuiMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Right Cmd / Win:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.rightGuiMapping
+                                onActivated: StreamingPreferences.rightGuiMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Left Opt / Alt:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.leftAltMapping
+                                onActivated: StreamingPreferences.leftAltMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Right Opt / Alt:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.rightAltMapping
+                                onActivated: StreamingPreferences.rightAltMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Left Control:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.leftCtrlMapping
+                                onActivated: StreamingPreferences.leftCtrlMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                        Row {
+                            spacing: 6
+                            Label { text: qsTr("Right Control:"); font.pointSize: 11; width: 130; anchors.verticalCenter: parent.verticalCenter }
+                            AutoResizingComboBox {
+                                textRole: "text"
+                                model: modifierTargetModel
+                                currentIndex: StreamingPreferences.rightCtrlMapping
+                                onActivated: StreamingPreferences.rightCtrlMapping = modifierTargetModel.get(currentIndex).val
+                            }
+                        }
+                    }
+                }
+
                 CheckBox {
                     id: absoluteTouchCheck
                     hoverEnabled: true

@@ -233,45 +233,37 @@ void SdlInputHandler::handleKeyEvent(SDL_KeyboardEvent* event)
         }
     }
 
-    // Set modifier flags
-    modifiers = 0;
-    if (event->keysym.mod & KMOD_CTRL) {
-        modifiers |= MODIFIER_CTRL;
+    // Apply user-configured modifier key mapping (e.g., macOS Cmd/Opt/Ctrl -> Win)
+    SDL_Scancode mappedScancode = static_cast<SDL_Scancode>(
+        m_ModifierMapper.mapScancode(event->keysym.scancode));
+    if (mappedScancode == SDL_SCANCODE_UNKNOWN) {
+        return;
     }
-    if (event->keysym.mod & KMOD_ALT) {
-        modifiers |= MODIFIER_ALT;
-    }
-    if (event->keysym.mod & KMOD_SHIFT) {
-        modifiers |= MODIFIER_SHIFT;
-    }
-    if (event->keysym.mod & KMOD_GUI) {
-        if (isSystemKeyCaptureActive()) {
-            modifiers |= MODIFIER_META;
-        }
-    }
+
+    modifiers = m_ModifierMapper.mapModifiers(event->keysym.mod, isSystemKeyCaptureActive());
 
     // Set keycode. We explicitly use scancode here because GFE will try to correct
     // for AZERTY layouts on the host but it depends on receiving VK_ values matching
     // a QWERTY layout to work.
-    if (event->keysym.scancode >= SDL_SCANCODE_1 && event->keysym.scancode <= SDL_SCANCODE_9) {
+    if (mappedScancode >= SDL_SCANCODE_1 && mappedScancode <= SDL_SCANCODE_9) {
         // SDL defines SDL_SCANCODE_0 > SDL_SCANCODE_9, so we need to handle that manually
-        keyCode = (event->keysym.scancode - SDL_SCANCODE_1) + VK_0 + 1;
+        keyCode = (mappedScancode - SDL_SCANCODE_1) + VK_0 + 1;
     }
-    else if (event->keysym.scancode >= SDL_SCANCODE_A && event->keysym.scancode <= SDL_SCANCODE_Z) {
-        keyCode = (event->keysym.scancode - SDL_SCANCODE_A) + VK_A;
+    else if (mappedScancode >= SDL_SCANCODE_A && mappedScancode <= SDL_SCANCODE_Z) {
+        keyCode = (mappedScancode - SDL_SCANCODE_A) + VK_A;
     }
-    else if (event->keysym.scancode >= SDL_SCANCODE_F1 && event->keysym.scancode <= SDL_SCANCODE_F12) {
-        keyCode = (event->keysym.scancode - SDL_SCANCODE_F1) + VK_F1;
+    else if (mappedScancode >= SDL_SCANCODE_F1 && mappedScancode <= SDL_SCANCODE_F12) {
+        keyCode = (mappedScancode - SDL_SCANCODE_F1) + VK_F1;
     }
-    else if (event->keysym.scancode >= SDL_SCANCODE_F13 && event->keysym.scancode <= SDL_SCANCODE_F24) {
-        keyCode = (event->keysym.scancode - SDL_SCANCODE_F13) + VK_F13;
+    else if (mappedScancode >= SDL_SCANCODE_F13 && mappedScancode <= SDL_SCANCODE_F24) {
+        keyCode = (mappedScancode - SDL_SCANCODE_F13) + VK_F13;
     }
-    else if (event->keysym.scancode >= SDL_SCANCODE_KP_1 && event->keysym.scancode <= SDL_SCANCODE_KP_9) {
+    else if (mappedScancode >= SDL_SCANCODE_KP_1 && mappedScancode <= SDL_SCANCODE_KP_9) {
         // SDL defines SDL_SCANCODE_KP_0 > SDL_SCANCODE_KP_9, so we need to handle that manually
-        keyCode = (event->keysym.scancode - SDL_SCANCODE_KP_1) + VK_NUMPAD0 + 1;
+        keyCode = (mappedScancode - SDL_SCANCODE_KP_1) + VK_NUMPAD0 + 1;
     }
     else {
-        switch (event->keysym.scancode) {
+        switch (mappedScancode) {
             case SDL_SCANCODE_BACKSPACE:
                 keyCode = 0x08;
                 break;
