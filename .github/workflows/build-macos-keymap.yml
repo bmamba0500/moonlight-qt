@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-macos:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     env:
       CI_VERSION: keymap-${{ github.run_number }}
       QT_VERSION: 6.11.3
