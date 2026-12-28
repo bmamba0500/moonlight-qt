@@ -13,7 +13,16 @@ permissions:
 
 jobs:
   build-macos:
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-15-intel
+          - macos-15
+          - macos-26
+          - macos-latest
+
+    runs-on: ${{ matrix.os }}
     env:
       CI_VERSION: keymap-${{ github.run_number }}
       QT_VERSION: 6.11.3
@@ -46,7 +55,7 @@ jobs:
       - name: Upload Moonlight Keymap DMG
         uses: actions/upload-artifact@v7
         with:
-          name: Moonlight-Keymap-macOS-${{ env.CI_VERSION }}
+          name: Moonlight-Keymap-macOS-${{ matrix.os }}-${{ env.CI_VERSION }}
           path: build/installer-Release/*.dmg
           compression-level: 0
           if-no-files-found: error
