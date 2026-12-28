@@ -2077,10 +2077,70 @@ int FFmpegVideoDecoder::submitDecodeUnit(PDECODE_UNIT du)
             addVideoStats(m_LastWndVideoStats, lastTwoWndStats);
             addVideoStats(m_ActiveWndVideoStats, lastTwoWndStats);
 
-            stringifyVideoStats(lastTwoWndStats,
-                                Session::get()->getOverlayManager().getOverlayText(Overlay::OverlayDebug),
-                                Session::get()->getOverlayManager().getOverlayMaxTextLength());
-            Session::get()->getOverlayManager().setOverlayTextUpdated(Overlay::OverlayDebug);
+            Overlay::PerfStatsData perfData;
+            if (lastTwoWndStats.receivedFps > 0) {
+                if (m_VideoDecoderCtx != nullptr) {
+                    const char* codecString = "UNKNOWN";
+                    switch (m_VideoFormat) {
+                    case VIDEO_FORMAT_H264: codecString = "H.264"; break;
+                    case VIDEO_FORMAT_H264_HIGH8_444: codecString = "H.264 4:4:4"; break;
+                    case VIDEO_FORMAT_H265: codecString = "HEVC"; break;
+                    case VIDEO_FORMAT_H265_REXT8_444: codecString = "HEVC 4:4:4"; break;
+                    case VIDEO_FORMAT_H265_MAIN10:
+                        codecString = LiGetCurrentHostDisplayHdrMode() ? "HEVC 10-bit HDR" : "HEVC 10-bit SDR";
+                        break;
+                    case VIDEO_FORMAT_H265_REXT10_444:
+                        codecString = LiGetCurrentHostDisplayHdrMode() ? "HEVC 10-bit HDR 4:4:4" : "HEVC 10-bit SDR 4:4:4";
+                        break;
+                    case VIDEO_FORMAT_AV1_MAIN8: codecString = "AV1"; break;
+                    case VIDEO_FORMAT_AV1_HIGH8_444: codecString = "AV1 4:4:4"; break;
+                    case VIDEO_FORMAT_AV1_MAIN10:
+                        codecString = LiGetCurrentHostDisplayHdrMode() ? "AV1 10-bit HDR" : "AV1 10-bit SDR";
+                        break;
+                    case VIDEO_FORMAT_AV1_HIGH10_444:
+                        codecString = LiGetCurrentHostDisplayHdrMode() ? "AV1 10-bit HDR 4:4:4" : "AV1 10-bit SDR 4:4:4";
+                        break;
+                    default: break;
+                    }
+
+                    perfData.hasStreamInfo = true;
+                    perfData.width = m_VideoDecoderCtx->width;
+                    perfData.height = m_VideoDecoderCtx->height;
+                    perfData.totalFps = lastTwoWndStats.totalFps;
+                    perfData.codec = QString::fromLatin1(codecString);
+
+                    perfData.hasBitrate = true;
+                    perfData.avgMbps = m_BwTracker.GetAverageMbps();
+                    perfData.peakMbps = m_BwTracker.GetPeakMbps();
+                    perfData.bwWindowSec = m_BwTracker.GetWindowSeconds();
+                }
+
+                perfData.hasFpsStats = true;
+                perfData.receivedFps = lastTwoWndStats.receivedFps;
+                perfData.decodedFps = lastTwoWndStats.decodedFps;
+                perfData.renderedFps = lastTwoWndStats.renderedFps;
+            }
+
+            if (lastTwoWndStats.framesWithHostProcessingLatency > 0) {
+                perfData.hasHostLatency = true;
+                perfData.minHostLatMs = (float)lastTwoWndStats.minHostProcessingLatency / 10.0f;
+                perfData.maxHostLatMs = (float)lastTwoWndStats.maxHostProcessingLatency / 10.0f;
+                perfData.avgHostLatMs = (float)lastTwoWndStats.totalHostProcessingLatency / 10.0f / lastTwoWndStats.framesWithHostProcessingLatency;
+            }
+
+            if (lastTwoWndStats.renderedFrames != 0) {
+                perfData.hasRenderStats = true;
+                perfData.netDropPct = lastTwoWndStats.totalFrames > 0 ? (float)lastTwoWndStats.networkDroppedFrames / lastTwoWndStats.totalFrames * 100.0f : 0.0f;
+                perfData.jitterDropPct = lastTwoWndStats.decodedFrames > 0 ? (float)lastTwoWndStats.pacerDroppedFrames / lastTwoWndStats.decodedFrames * 100.0f : 0.0f;
+                perfData.hasRtt = lastTwoWndStats.lastRtt != 0;
+                perfData.rttMs = lastTwoWndStats.lastRtt;
+                perfData.rttVarianceMs = lastTwoWndStats.lastRttVariance;
+                perfData.decodeTimeMs = lastTwoWndStats.decodedFrames > 0 ? (double)(lastTwoWndStats.totalDecodeTimeUs / 1000.0) / lastTwoWndStats.decodedFrames : 0.0;
+                perfData.queueDelayMs = (double)(lastTwoWndStats.totalPacerTimeUs / 1000.0) / lastTwoWndStats.renderedFrames;
+                perfData.renderTimeMs = (double)(lastTwoWndStats.totalRenderTimeUs / 1000.0) / lastTwoWndStats.renderedFrames;
+            }
+
+            Session::get()->getOverlayManager().updatePerfStats(perfData);
         }
 
         // Accumulate these values into the global stats

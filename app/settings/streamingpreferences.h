@@ -149,6 +149,19 @@ public:
     Q_PROPERTY(bool gamepadMouse MEMBER gamepadMouse NOTIFY gamepadMouseChanged)
     Q_PROPERTY(bool detectNetworkBlocking MEMBER detectNetworkBlocking NOTIFY detectNetworkBlockingChanged)
     Q_PROPERTY(bool showPerformanceOverlay MEMBER showPerformanceOverlay NOTIFY showPerformanceOverlayChanged)
+    Q_PROPERTY(bool perfOverlayChinese MEMBER perfOverlayChinese NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowVideoStream MEMBER perfShowVideoStream NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowBitrate MEMBER perfShowBitrate NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowIncomingFps MEMBER perfShowIncomingFps NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowDecodingFps MEMBER perfShowDecodingFps NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowRenderingFps MEMBER perfShowRenderingFps NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowHostLatency MEMBER perfShowHostLatency NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowNetDropped MEMBER perfShowNetDropped NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowJitterDropped MEMBER perfShowJitterDropped NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowNetworkLatency MEMBER perfShowNetworkLatency NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowDecodeTime MEMBER perfShowDecodeTime NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowQueueDelay MEMBER perfShowQueueDelay NOTIFY perfOverlayConfigChanged)
+    Q_PROPERTY(bool perfShowRenderTime MEMBER perfShowRenderTime NOTIFY perfOverlayConfigChanged)
     Q_PROPERTY(AudioConfig audioConfig MEMBER audioConfig NOTIFY audioConfigChanged)
     Q_PROPERTY(VideoCodecConfig videoCodecConfig MEMBER videoCodecConfig NOTIFY videoCodecConfigChanged)
     Q_PROPERTY(bool enableHdr MEMBER enableHdr NOTIFY enableHdrChanged)
@@ -197,6 +210,19 @@ public:
     bool gamepadMouse;
     bool detectNetworkBlocking;
     bool showPerformanceOverlay;
+    bool perfOverlayChinese;
+    bool perfShowVideoStream;
+    bool perfShowBitrate;
+    bool perfShowIncomingFps;
+    bool perfShowDecodingFps;
+    bool perfShowRenderingFps;
+    bool perfShowHostLatency;
+    bool perfShowNetDropped;
+    bool perfShowJitterDropped;
+    bool perfShowNetworkLatency;
+    bool perfShowDecodeTime;
+    bool perfShowQueueDelay;
+    bool perfShowRenderTime;
     bool swapMouseButtons;
     bool muteOnFocusLoss;
     bool backgroundGamepad;
@@ -250,6 +276,7 @@ signals:
     void gamepadMouseChanged();
     void detectNetworkBlockingChanged();
     void showPerformanceOverlayChanged();
+    void perfOverlayConfigChanged();
     void mouseButtonsChanged();
     void muteOnFocusLossChanged();
     void backgroundGamepadChanged();

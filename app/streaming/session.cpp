@@ -2091,7 +2091,24 @@ void Session::exec()
     // Start rich presence to indicate we're in game
     RichPresenceManager presence(*m_Preferences, m_App.name);
 
-    // Toggle the stats overlay if requested by the user
+    // Configure and toggle the stats overlay if requested by the user
+    {
+        Overlay::PerfStatsConfig perfCfg;
+        perfCfg.chinese = m_Preferences->perfOverlayChinese;
+        perfCfg.showVideoStream = m_Preferences->perfShowVideoStream;
+        perfCfg.showBitrate = m_Preferences->perfShowBitrate;
+        perfCfg.showIncomingFps = m_Preferences->perfShowIncomingFps;
+        perfCfg.showDecodingFps = m_Preferences->perfShowDecodingFps;
+        perfCfg.showRenderingFps = m_Preferences->perfShowRenderingFps;
+        perfCfg.showHostLatency = m_Preferences->perfShowHostLatency;
+        perfCfg.showNetDropped = m_Preferences->perfShowNetDropped;
+        perfCfg.showJitterDropped = m_Preferences->perfShowJitterDropped;
+        perfCfg.showNetworkLatency = m_Preferences->perfShowNetworkLatency;
+        perfCfg.showDecodeTime = m_Preferences->perfShowDecodeTime;
+        perfCfg.showQueueDelay = m_Preferences->perfShowQueueDelay;
+        perfCfg.showRenderTime = m_Preferences->perfShowRenderTime;
+        m_OverlayManager.setPerfStatsConfig(perfCfg);
+    }
     m_OverlayManager.setOverlayState(Overlay::OverlayDebug, m_Preferences->showPerformanceOverlay);
 
     // Switch to async logging mode when we enter the SDL loop

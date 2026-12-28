@@ -1942,6 +1942,151 @@ Flickable {
                                   qsTr("You can toggle it at any time while streaming using Ctrl+Alt+Shift+S or Select+L1+R1+X.") + "\n\n" +
                                   qsTr("The performance overlay is not supported on Steam Link or Raspberry Pi.")
                 }
+
+                Column {
+                    id: perfOverlayDetailPanel
+                    width: parent.width - 28
+                    x: 28
+                    spacing: 6
+                    visible: showPerformanceOverlay.checked
+
+                    Row {
+                        spacing: 12
+                        Label {
+                            text: StreamingPreferences.perfOverlayChinese ? "浮层语言:" : "Overlay Language:"
+                            font.pointSize: 11
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                        AutoResizingComboBox {
+                            id: perfOverlayLangCombo
+                            textRole: "text"
+                            model: ListModel {
+                                ListElement { text: "中文" }
+                                ListElement { text: "English" }
+                            }
+                            currentIndex: StreamingPreferences.perfOverlayChinese ? 0 : 1
+                            onActivated: {
+                                StreamingPreferences.perfOverlayChinese = (currentIndex === 0)
+                            }
+                        }
+                        Button {
+                            text: StreamingPreferences.perfOverlayChinese ? "全选" : "All"
+                            font.pointSize: 10
+                            onClicked: {
+                                StreamingPreferences.perfShowVideoStream = true
+                                StreamingPreferences.perfShowBitrate = true
+                                StreamingPreferences.perfShowIncomingFps = true
+                                StreamingPreferences.perfShowDecodingFps = true
+                                StreamingPreferences.perfShowRenderingFps = true
+                                StreamingPreferences.perfShowHostLatency = true
+                                StreamingPreferences.perfShowNetDropped = true
+                                StreamingPreferences.perfShowJitterDropped = true
+                                StreamingPreferences.perfShowNetworkLatency = true
+                                StreamingPreferences.perfShowDecodeTime = true
+                                StreamingPreferences.perfShowQueueDelay = true
+                                StreamingPreferences.perfShowRenderTime = true
+                            }
+                        }
+                        Button {
+                            text: StreamingPreferences.perfOverlayChinese ? "全不选" : "None"
+                            font.pointSize: 10
+                            onClicked: {
+                                StreamingPreferences.perfShowVideoStream = false
+                                StreamingPreferences.perfShowBitrate = false
+                                StreamingPreferences.perfShowIncomingFps = false
+                                StreamingPreferences.perfShowDecodingFps = false
+                                StreamingPreferences.perfShowRenderingFps = false
+                                StreamingPreferences.perfShowHostLatency = false
+                                StreamingPreferences.perfShowNetDropped = false
+                                StreamingPreferences.perfShowJitterDropped = false
+                                StreamingPreferences.perfShowNetworkLatency = false
+                                StreamingPreferences.perfShowDecodeTime = false
+                                StreamingPreferences.perfShowQueueDelay = false
+                                StreamingPreferences.perfShowRenderTime = false
+                            }
+                        }
+                    }
+
+                    Grid {
+                        width: parent.width
+                        columns: 2
+                        columnSpacing: 16
+                        rowSpacing: 2
+
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "视频流 (分辨率/帧率/编码)" : "Video stream (Res/FPS/Codec)"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowVideoStream
+                            onCheckedChanged: StreamingPreferences.perfShowVideoStream = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "实时码率 (平均/峰值)" : "Bitrate (Avg/Peak)"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowBitrate
+                            onCheckedChanged: StreamingPreferences.perfShowBitrate = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "网络接收帧率" : "Incoming FPS"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowIncomingFps
+                            onCheckedChanged: StreamingPreferences.perfShowIncomingFps = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "解码帧率" : "Decoding FPS"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowDecodingFps
+                            onCheckedChanged: StreamingPreferences.perfShowDecodingFps = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "渲染帧率" : "Rendering FPS"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowRenderingFps
+                            onCheckedChanged: StreamingPreferences.perfShowRenderingFps = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "主机处理延迟" : "Host processing latency"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowHostLatency
+                            onCheckedChanged: StreamingPreferences.perfShowHostLatency = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "网络丢帧率" : "Network dropped frames"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowNetDropped
+                            onCheckedChanged: StreamingPreferences.perfShowNetDropped = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "抖动丢帧率" : "Jitter dropped frames"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowJitterDropped
+                            onCheckedChanged: StreamingPreferences.perfShowJitterDropped = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "网络延迟 (RTT/方差)" : "Network latency (RTT/var)"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowNetworkLatency
+                            onCheckedChanged: StreamingPreferences.perfShowNetworkLatency = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "平均解码耗时" : "Average decode time"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowDecodeTime
+                            onCheckedChanged: StreamingPreferences.perfShowDecodeTime = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "帧队列延迟" : "Frame queue delay"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowQueueDelay
+                            onCheckedChanged: StreamingPreferences.perfShowQueueDelay = checked
+                        }
+                        CheckBox {
+                            text: StreamingPreferences.perfOverlayChinese ? "平均渲染耗时" : "Average render time"
+                            font.pointSize: 11
+                            checked: StreamingPreferences.perfShowRenderTime
+                            onCheckedChanged: StreamingPreferences.perfShowRenderTime = checked
+                        }
+                    }
+                }
             }
         }
     }

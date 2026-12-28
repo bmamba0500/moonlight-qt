@@ -43,6 +43,19 @@
 #define SER_PACKETSIZE "packetsize"
 #define SER_DETECTNETBLOCKING "detectnetblocking"
 #define SER_SHOWPERFOVERLAY "showperfoverlay"
+#define SER_PERF_CHINESE "perfoverlay/chinese"
+#define SER_PERF_VIDEOSTREAM "perfoverlay/videostream"
+#define SER_PERF_BITRATE "perfoverlay/bitrate"
+#define SER_PERF_INCOMINGFPS "perfoverlay/incomingfps"
+#define SER_PERF_DECODINGFPS "perfoverlay/decodingfps"
+#define SER_PERF_RENDERINGFPS "perfoverlay/renderingfps"
+#define SER_PERF_HOSTLATENCY "perfoverlay/hostlatency"
+#define SER_PERF_NETDROPPED "perfoverlay/netdropped"
+#define SER_PERF_JITTERDROPPED "perfoverlay/jitterdropped"
+#define SER_PERF_NETWORKLATENCY "perfoverlay/networklatency"
+#define SER_PERF_DECODETIME "perfoverlay/decodetime"
+#define SER_PERF_QUEUEDELAY "perfoverlay/queuedelay"
+#define SER_PERF_RENDERTIME "perfoverlay/rendertime"
 #define SER_SWAPMOUSEBUTTONS "swapmousebuttons"
 #define SER_MUTEONFOCUSLOSS "muteonfocusloss"
 #define SER_BACKGROUNDGAMEPAD "backgroundgamepad"
@@ -150,6 +163,19 @@ void StreamingPreferences::reload()
     gamepadMouse = settings.value(SER_GAMEPADMOUSE, true).toBool();
     detectNetworkBlocking = settings.value(SER_DETECTNETBLOCKING, true).toBool();
     showPerformanceOverlay = settings.value(SER_SHOWPERFOVERLAY, false).toBool();
+    perfOverlayChinese = settings.value(SER_PERF_CHINESE, true).toBool();
+    perfShowVideoStream = settings.value(SER_PERF_VIDEOSTREAM, true).toBool();
+    perfShowBitrate = settings.value(SER_PERF_BITRATE, true).toBool();
+    perfShowIncomingFps = settings.value(SER_PERF_INCOMINGFPS, true).toBool();
+    perfShowDecodingFps = settings.value(SER_PERF_DECODINGFPS, true).toBool();
+    perfShowRenderingFps = settings.value(SER_PERF_RENDERINGFPS, true).toBool();
+    perfShowHostLatency = settings.value(SER_PERF_HOSTLATENCY, true).toBool();
+    perfShowNetDropped = settings.value(SER_PERF_NETDROPPED, true).toBool();
+    perfShowJitterDropped = settings.value(SER_PERF_JITTERDROPPED, true).toBool();
+    perfShowNetworkLatency = settings.value(SER_PERF_NETWORKLATENCY, true).toBool();
+    perfShowDecodeTime = settings.value(SER_PERF_DECODETIME, true).toBool();
+    perfShowQueueDelay = settings.value(SER_PERF_QUEUEDELAY, true).toBool();
+    perfShowRenderTime = settings.value(SER_PERF_RENDERTIME, true).toBool();
     packetSize = settings.value(SER_PACKETSIZE, 0).toInt();
     swapMouseButtons = settings.value(SER_SWAPMOUSEBUTTONS, false).toBool();
     muteOnFocusLoss = settings.value(SER_MUTEONFOCUSLOSS, false).toBool();
@@ -363,6 +389,19 @@ void StreamingPreferences::save()
     settings.setValue(SER_PACKETSIZE, packetSize);
     settings.setValue(SER_DETECTNETBLOCKING, detectNetworkBlocking);
     settings.setValue(SER_SHOWPERFOVERLAY, showPerformanceOverlay);
+    settings.setValue(SER_PERF_CHINESE, perfOverlayChinese);
+    settings.setValue(SER_PERF_VIDEOSTREAM, perfShowVideoStream);
+    settings.setValue(SER_PERF_BITRATE, perfShowBitrate);
+    settings.setValue(SER_PERF_INCOMINGFPS, perfShowIncomingFps);
+    settings.setValue(SER_PERF_DECODINGFPS, perfShowDecodingFps);
+    settings.setValue(SER_PERF_RENDERINGFPS, perfShowRenderingFps);
+    settings.setValue(SER_PERF_HOSTLATENCY, perfShowHostLatency);
+    settings.setValue(SER_PERF_NETDROPPED, perfShowNetDropped);
+    settings.setValue(SER_PERF_JITTERDROPPED, perfShowJitterDropped);
+    settings.setValue(SER_PERF_NETWORKLATENCY, perfShowNetworkLatency);
+    settings.setValue(SER_PERF_DECODETIME, perfShowDecodeTime);
+    settings.setValue(SER_PERF_QUEUEDELAY, perfShowQueueDelay);
+    settings.setValue(SER_PERF_RENDERTIME, perfShowRenderTime);
     settings.setValue(SER_AUDIOCFG, static_cast<int>(audioConfig));
     settings.setValue(SER_HDR, enableHdr);
     settings.setValue(SER_YUV444, enableYUV444);
