@@ -33,7 +33,7 @@
 
 ## 安装与使用
 
-1. 前往 [Releases](https://github.com/bmamba0500/moonlight-qt/releases) 下载 `Moonlight-keymap-osd-arm64.dmg`（适用于 Apple Silicon M 系列 Mac），双击后将 `Moonlight.app` 拖入 `Applications`。
+1. 前往 [Releases](https://github.com/bmamba0500/moonlight_mactowin/releases) 下载 `Moonlight-keymap-osd-arm64.dmg`（适用于 Apple Silicon M 系列 Mac），双击后将 `Moonlight.app` 拖入 `Applications`。
 2. 首次打开若提示“无法验证开发者”（本地 ad-hoc 签名未公证），可在 **系统设置 → 隐私与安全性** 点击“仍要打开”，或在终端执行：
    ```bash
    xattr -cr /Applications/Moonlight.app
